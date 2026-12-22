@@ -10,6 +10,9 @@ healthcare in rural communes, and a three-class territorial typology built witho
 poverty index. It is a university research project and does not imply endorsement by the
 Haut-Commissariat au Plan (HCP).
 
+## Contributors 
+Aymen Kassab, Youssef Chafik, Oussama Zayane, Khalid Hamouchi, Zaid Khalil, Zakariya Rhazal, Mohammed El Ahmar
+
 ## What is here
 
 | Path | What it is |
@@ -58,9 +61,3 @@ live site; that is why `build.sh` copies `data/` and `fonts/` every time.
 
 Values are used as published in the research package. Nothing in the page recomputes a
 regional or provincial aggregate from communes.
-
-## Credentials
-
-No credentials belong in this repository. Deploy credentials are held by wrangler in the
-developer's own home directory, and `.gitignore` excludes the wrangler state directory,
-`dist/` and `node_modules/`.
