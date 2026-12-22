@@ -1,0 +1,18 @@
+# Cloudflare / wrangler credentials and state
+wr/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# build output (reproduced by build.sh)
+dist/
+
+# dependencies
+node_modules/
+
+# local scratch
+*.bak
+*.bak.js
+*.log
+.DS_Store
