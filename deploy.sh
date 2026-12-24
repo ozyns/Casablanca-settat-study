@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build, then publish dist/ to the Cloudflare Pages project casa-v2.
+# Build, then publish dist/ to the Cloudflare Pages project casablanca-settat-study.
 # Requires wrangler to be authenticated first: `npx wrangler login`.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -12,4 +12,4 @@ if ! $WR whoami 2>&1 | grep -qi 'associated with the email'; then
   echo "wrangler is not logged in - run: npx wrangler login"
   exit 2
 fi
-$WR pages deploy dist --project-name casa-v2 --branch main --commit-dirty=true
+$WR pages deploy dist --project-name casablanca-settat-study --branch main --commit-dirty=true

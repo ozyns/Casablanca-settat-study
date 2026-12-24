@@ -532,7 +532,7 @@
       gn.appendChild(el('p', 'legend__note', 'Only adjusted significant clusters are coloured. A dashed outline marks a commune that holds under one neighbourhood definition; it is shown apart and never counted with the stable clusters.'));
       host.appendChild(gn);
     } else if (L === 'jobs') {
-      var g = grp('Establishments per 1,000 residents');
+      var g = grp('Jobs per 1,000 residents');
       [['< 20', OCHRE[0]], ['20–40', OCHRE[1]], ['40–70', OCHRE[2]], ['70–120', OCHRE[3]], ['≥ 120', OCHRE[4]]]
         .forEach(function (b) { row(g, b[1], b[0]); });
       host.appendChild(g);
@@ -985,9 +985,9 @@
             c: p.commune_type === 'Urbain' ? PAL.teal : PAL.ochre,
             t: p.short_name + ' · ' + num(p.jobs_per_1000, 1) + ' per 1,000 · index ' + fx(p.mpi_2024) };
         });
-      scatter(host, pts, { xlog: true, xlab: 'Establishments per 1,000 residents (log scale)',
+      scatter(host, pts, { xlog: true, xlab: 'Jobs per 1,000 residents (log scale)',
         ylab: 'Index 2024', ydec: 3, h: 400,
-        label: 'Establishments per 1,000 residents against the 2024 poverty index, for the 145 communes with an approved code match' });
+        label: 'Jobs per 1,000 residents against the 2024 poverty index, for the 145 communes with an approved code match' });
     }
     if ((host = document.getElementById('figJobsSplit')) && D.economic_relationships) {
       var all = D.economic_relationships.points;
@@ -1012,9 +1012,9 @@
         var pts = all.filter(function (p) { return p.commune_type === grp[1] && p.jobs_per_1000 != null && p.mpi_2024 != null; })
           .map(function (p) { return { x: p.jobs_per_1000, y: p.mpi_2024, c: grp[2],
             t: p.short_name + ' · index ' + fx(p.mpi_2024) }; });
-        scatter(sub, pts, { xlog: true, xlab: 'Establishments per 1,000 (log)', ylab: 'Index 2024', ydec: 3, h: 320,
+        scatter(sub, pts, { xlog: true, xlab: 'Jobs per 1,000 (log)', ylab: 'Index 2024', ydec: 3, h: 320,
           xmin: shared.xmin, xmax: shared.xmax, ymin: shared.ymin, ymax: shared.ymax,
-          label: grp[0] + ' communes: establishments per 1,000 residents against the 2024 poverty index, ' +
+          label: grp[0] + ' communes: jobs per 1,000 residents against the 2024 poverty index, ' +
             pts.length + ' communes, drawn on the same axes as the other panel' });
       });
       var note = el('p', 'chartlab', 'One scale for both panels: the horizontal and vertical ranges are set by the 145 communes together, so the two clouds can be read against each other.');
@@ -1056,22 +1056,30 @@
     ['population', 'Population (median)', 0],
     ['household_size', 'Household size (median)', 1],
     ['jobs_per_1000', 'Jobs per 1,000 (median)', 1],
+    ['forprofit_per_1000', 'For-profit establishments per 1,000', 1],
     ['share_services_pct', 'Services, % of establishments', 1],
     ['share_industry_pct', 'Industry, % of establishments', 1],
     ['share_size_10_plus_pct', 'Establishments of 10+ jobs, %', 1],
-    ['mpi_2024', 'Index 2024 (external, median)', 4]
+    ['mpi_2024', 'Index 2024 \u00b7 not used in the clustering', 4]
   ];
   function profileChart(host, clusters) {
     var NB = narrow();
     var padL = NB ? 430 : 250, padR = NB ? 140 : 90;
     var pitch = NB ? 100 : 62, barPitch = NB ? 28 : 15, barH = NB ? 18 : 11;
-    var W = 900, H = (NB ? 84 : 64) + VARS.length * pitch;
-    var s = svg(W, H, 'chartwide', 'Median values of seven variables for each of the three territorial classes, 145 classified communes');
+    var GAP = NB ? 58 : 36, yTop = NB ? 54 : 40;
+    var W = 900, H = yTop + VARS.length * pitch + GAP + (NB ? 24 : 18);
+    var s = svg(W, H, 'chartwide', 'Median values of the seven clustering variables and of the 2024 index for each of the three territorial classes, 145 classified communes');
     classDefs(s);
     VARS.forEach(function (v, i) {
-      var y = (NB ? 54 : 40) + i * pitch;
+      var last = i === VARS.length - 1;
+      var y = yTop + i * pitch + (last ? GAP : 0);
       var vals = clusters.map(function (c) { return c.medians[v[0]]; });
       var max = Math.max.apply(null, vals) * 1.05;
+      if (last) {
+        /* the index took no part in the clustering: a rule sets it apart from the inputs */
+        var rule = y - (NB ? 40 : 26);
+        mk('line', { x1: 0, x2: W, y1: rule, y2: rule, class: 'gridline' }, s);
+      }
       txt(s, 0, y + 4, v[1], { class: 'chartlab' });
       clusters.forEach(function (c, j) {
         var val = c.medians[v[0]];
@@ -1082,7 +1090,7 @@
       });
     });
     host.appendChild(s);
-    var note2 = el('p', 'chartlab', 'Class 1 teal \u00b7 class 2 ochre \u00b7 class 3 slate. A median of 0.0 means most communes in the class have none of that kind of establishment; it is a value, not a missing one.');
+    var note2 = el('p', 'chartlab', 'Class 1 teal \u00b7 class 2 ochre \u00b7 class 3 slate. A median of 0.0 means most communes in the class have none of that kind of establishment; it is a value, not a missing one. Below the rule is the 2024 poverty index, which took no part in the clustering: it describes what the classes turn out to mean, not how they were formed.');
     note2.style.margin = '10px 0 0';
     host.appendChild(note2);
   }

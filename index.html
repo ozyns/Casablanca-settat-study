@@ -325,19 +325,25 @@
   </header>
   <div class="cols">
     <div class="prose">
-      <p>Employment density is measured here as establishments per 1,000 residents, from the CEE census of establishments. Across the 145 communes with an approved code match, the rank correlation between employment density and the 2024 index is −0.698.</p>
-      <p>Adjusted for population and for whether the commune is rural, the association remains: the model coefficient is −0.212 with a p-value of 1.75 × 10⁻⁹ and an R² of 0.683.</p>
-      <p>The more informative result is in the split. In rural communes the association is clear and negative. In the urban subgroup it is not established as statistically significant. That difference is the finding; the regional number on its own hides it.</p>
+      <p>Employment density is measured here as jobs per 1,000 residents, counted at the workplace in the CEE census of establishments. Across the 145 communes with an approved code match, the rank correlation between job density and the 2024 index is −0.698.</p>
+      <p>Adjusted for population and for whether the commune is rural, the association remains: the model coefficient is −0.212 with a p-value of 1.75 × 10⁻⁹ and an R² of 0.683. Both sides of the model are in logarithms, so −0.212 is an elasticity, not a count of index points: a commune with 1% more jobs per resident carries an index about 0.21% lower, and one with twice the job density about 14% lower. Population enters with its own positive coefficient, 0.2011, and a rural commune sits at roughly 2.4 times the index of an urban one at the same job density and population.</p>
+      <p>The more informative result is in the split. Both subgroup models keep population alongside jobs per 1,000. In rural communes the association is clear and negative. In the urban subgroup it is not established as statistically significant. That difference is the finding; the regional number on its own hides it.</p>
     </div>
     <aside class="factpanel">
-      <h3>The model, in the approved terms</h3>
+      <h3>The regression, in the approved terms</h3>
+      <p class="note">log(index 2024) = B0 + B1·log(1 + jobs per 1,000) + B2·log(population) + B3·rural, with HC3 standard errors.</p>
       <dl class="facts">
         <div><dt>Rank correlation</dt><dd>ρ = −0.698 <span class="hint">n = 145</span></dd></div>
-        <div><dt>Coefficient, adjusted</dt><dd>−0.212 <span class="hint">p = 1.75 × 10⁻⁹</span></dd></div>
-        <div><dt>R²</dt><dd>0.683</dd></div>
+        <div><dt>B0 · intercept</dt><dd>−4.872 <span class="hint">se 0.605</span></dd></div>
+        <div><dt>B1 · jobs per 1,000</dt><dd>−0.212 <span class="hint">se 0.033 · p = 1.75 × 10⁻⁹</span></dd></div>
+        <div><dt>B2 · population</dt><dd>0.2011 <span class="hint">se 0.069 · p = 0.0039</span></dd></div>
+        <div><dt>B3 · rural status</dt><dd>0.8749 <span class="hint">se 0.125 · p = 1.0 × 10⁻¹⁰</span></dd></div>
+        <div><dt>R²</dt><dd>0.683 <span class="hint">n = 145</span></dd></div>
         <div><dt>Rural subgroup</dt><dd>β = −0.249 <span class="hint">p = 1.8 × 10⁻¹⁰ · n = 116</span></dd></div>
         <div><dt>Urban subgroup</dt><dd>β = −0.296 <span class="hint">p = 0.18 · not significant · n = 29</span></dd></div>
+        <div><dt>Subgroup R²</dt><dd>0.273 · 0.345 <span class="hint">rural · urban</span></dd></div>
       </dl>
+      <p class="note">B0 and the two subgroup R² are not printed in the research package. They were recovered by refitting the published specification on the package's own commune data, a refit that reproduces the three published coefficients, their HC3 standard errors and the R² of 0.683 exactly.</p>
       <p class="note">Association observed between communes. It does not prove that creating jobs would reduce poverty. The CEE covers the establishments in its census methodology and excludes agricultural activity; its observations refer to 2023–2024 and cannot explain a change measured from 2014.</p>
     </aside>
   </div>
@@ -345,7 +351,7 @@
   <figure class="fig">
     <div class="fig__head">
       <h3 class="fig__title">Employment density and the index, all communes with an approved match</h3>
-      <p class="fig__sub">Horizontal axis: establishments per 1,000 residents, logarithmic scale. Vertical axis: index 2024. Each point is one commune.</p>
+      <p class="fig__sub">Horizontal axis: jobs per 1,000 residents, logarithmic scale. Vertical axis: index 2024. Each point is one commune.</p>
     </div>
     <div id="figJobs" class="fig__body"></div>
     <figcaption><span class="fig__meta">Figure 8 · n = 145 exact-code communes · 2023–2024 employment, 2024 index</span> Source: HCP; CEE census of establishments.</figcaption>
@@ -430,10 +436,10 @@
   <figure class="fig">
     <div class="fig__head">
       <h3 class="fig__title">What distinguishes the three classes</h3>
-      <p class="fig__sub">Class medians for the seven input variables. Each variable is drawn on its own scale, so bars compare the three classes within a variable, not across variables.</p>
+      <p class="fig__sub">Class medians for the seven variables the clustering used, then the 2024 index, which it did not. Each variable is drawn on its own scale, so bars compare the three classes within a variable, not across variables.</p>
     </div>
     <div id="figProfile" class="fig__body"></div>
-    <figcaption><span class="fig__meta">Figure 12 · 145 communes · 7 variables</span> Source: research team.</figcaption>
+    <figcaption><span class="fig__meta">Figure 12 · 145 communes · 7 clustering variables + the 2024 index, not used in the clustering</span> Source: research team; HCP for the index.</figcaption>
   </figure>
   <figure class="fig">
     <div class="fig__head">
